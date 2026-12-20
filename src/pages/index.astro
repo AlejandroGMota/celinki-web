@@ -50,6 +50,9 @@ const cortadoras: Cortadora[] = [
 ];
 // Oferta de lanzamiento: la más barata con corte de 13" o más (KS-X5, costo $7,380 + ~$454 del paquete de láminas)
 const oferta = { ...cortadoras.find((c) => c.modelo === 'KS-X5')!, precioOferta: 8990, unidades: 5, fin: '2026-11-30T23:59:59-06:00' };
+// Si el sitio se construye ya vencida, ni el banner ni la tarjeta llegan al HTML (sin el parpadeo
+// del banner que el script quita al cargar, y sin la oferta vieja para buscadores y vistas previas)
+const ofertaVigente = Date.now() < Date.parse(oferta.fin);
 const preguntas = [
     ['¿Qué es una mica de hidrogel?', 'Es un protector de pantalla flexible de TPU que cubre toda la pantalla, incluso orillas curvas, y se adhiere sin burbujas. A diferencia del cristal, no se estrella.'],
     ['¿Qué diferencia hay entre HD, mate, Blue Ray y privacidad?', 'HD es transparente y de máxima claridad. Mate quita reflejos y huellas. Blue Ray filtra la luz azul de la pantalla. Privacidad oscurece la pantalla vista de lado; la 360 lo hace por los cuatro lados.'],
@@ -178,6 +181,7 @@ const schema = {
             </div>
         </header>
 
+        {ofertaVigente && (
         <script is:inline define:vars={{ fin: oferta.fin }}>
             // Cuenta regresiva a una fecha fija; al vencer se ocultan el banner y la tarjeta
             (() => {
@@ -199,6 +203,7 @@ const schema = {
                 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', iniciar) : iniciar();
             })();
         </script>
+        )}
         <script is:inline>
             // Visitas propias (celinki-api): sin cookies ni IP; un id al azar por pestaña
             (() => {
@@ -249,12 +254,14 @@ const schema = {
                 setInterval(pulso, 30000);
             })();
         </script>
+        {ofertaVigente && (
         <a class="banner-oferta" href="#oferta">
             <span class="bo-etq">🔥 Oferta</span>
             <span class="bo-txt">Cortadora <b>{oferta.modelo}</b> <s>${pesos(oferta.precio)}</s> <b class="bo-precio">${pesos(oferta.precioOferta)}</b> · 🚚 envío gratis a CDMX, Edomex y Pachuca · ¡solo quedan {oferta.unidades}!</span>
             <span class="bo-timer">Termina en <b class="timer-oferta">—</b></span>
             <span class="bo-cta">Ver oferta →</span>
         </a>
+        )}
 
         <main id="hidrogel" class="kasr">
             <div class="wrap">
@@ -382,6 +389,7 @@ const schema = {
                 </div>
 
                 <h3 class="k-flechas" id="cortadoras">Cortadoras de hidrogel KASR</h3>
+                {ofertaVigente && (
                 <div class="oferta" id="oferta">
                     <div class="k-foto k-foto-ancha"><img src={`/img/cortadoras/${oferta.img}.jpg`} alt={`Cortadora de hidrogel KASR ${oferta.modelo} en oferta`} loading="lazy" /></div>
                     <div class="oferta-info">
@@ -394,6 +402,7 @@ const schema = {
                         <p class="k-gris">Precio sujeto a tipo de cambio y a existencia. Al resto del país, pregúntanos por el envío.</p>
                     </div>
                 </div>
+                )}
                 <div class="k-paquete">
                     <p><b>Arma tu propio negocio de micas.</b> Cada cortadora incluye un <b>paquete inicial de 50 láminas sin corte</b>:</p>
                     <ul>{paquete.map((x) => <li>{x}</li>)}</ul>
