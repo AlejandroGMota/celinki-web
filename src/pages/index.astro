@@ -1,4 +1,6 @@
 ---
+import Foto from '../components/Foto.astro';
+
 const wa = (numero: string, texto: string) => `https://wa.me/52${numero}?text=${encodeURIComponent(texto)}`;
 
 const telHidrogel = '7718682542';
@@ -64,6 +66,9 @@ const preguntas = [
 ] as [string, string][];
 const paquete = ['15 HD', '15 Mate', '10 Privacidad Mate', '5 Tablet 11" HD', '5 Tablet 11" Mate'];
 const pesos = (n: number) => n.toLocaleString('es-MX');
+// «Mica de hidrogel HD para celular», «Mica de hidrogel para tablet 11" Mate»
+const altMica = (nombre: string) =>
+    nombre.startsWith('Tablet ') ? `Mica de hidrogel para tablet ${nombre.slice(7)}` : `Mica de hidrogel ${nombre} para celular`;
 
 // Envíos por paquetería: precio total con envío incluido a CDMX y Estado de México. Privacidad = mate o HD, mismo precio
 type Envio = { nombre: string; entrega: string; ico: string; precios: [string, number][]; nota?: string };
@@ -266,7 +271,7 @@ const schema = {
                             <span class="he-ico">🚚</span>
                             <div>
                                 <b>Entrega gratis</b>
-                                <p class="he-lugares"><span><img src="/img/iconos/pachuca-reloj.svg" alt="" /> Pachuca</span> <span><img src="/img/iconos/mineral-castillete.svg" alt="" /> Mineral de la Reforma</span></p>
+                                <p class="he-lugares"><span><img src="/img/iconos/pachuca-reloj.svg" alt="" width="26" height="26" /> Pachuca</span> <span><img src="/img/iconos/mineral-castillete.svg" alt="" width="26" height="26" /> Mineral de la Reforma</span></p>
                                 <small>Normalmente el mismo día · desde 50 piezas o 30 de privacidad</small>
                             </div>
                         </div>
@@ -282,7 +287,7 @@ const schema = {
                             <a class="btn btn-borde" href="#como-pedir">Cómo pedir</a>
                         </div>
                     </div>
-                    <img src="/img/hidrogel/maquina.jpg" alt="Cortadora KASR cortando micas de hidrogel al tamaño de cada modelo" width="1000" height="796" fetchpriority="high" class="hero-img" />
+                    <Foto src="/img/hidrogel/maquina.jpg" alt="Cortadora KASR cortando micas de hidrogel al tamaño de cada modelo" width={640} height={509} class="hero-img" prioridad />
                 </div>
 
 
@@ -291,7 +296,7 @@ const schema = {
                     {celular.map((m) => (
                         <li class="k-card" style={`--etq:${m.color}`}>
                             <div class="k-foto">
-                                {m.img ? <img src={m.img} alt={`Mica de hidrogel ${m.nombre}`} loading="lazy" /> : <span class="k-sinfoto">{m.nombre}</span>}
+                                {m.img ? <Foto src={m.img} alt={altMica(m.nombre)} width={640} height={640} /> : <span class="k-sinfoto">{m.nombre}</span>}
                             </div>
                             <div class="k-info">
                                 <h4>{m.nombre}</h4>
@@ -307,7 +312,7 @@ const schema = {
                     {tablet.map((m) => (
                         <li class="k-card" style={`--etq:${m.color}`}>
                             <div class="k-foto">
-                                {m.img ? <img src={m.img} alt={`Mica de hidrogel ${m.nombre}`} loading="lazy" /> : <span class="k-sinfoto">{m.nombre}</span>}
+                                {m.img ? <Foto src={m.img} alt={altMica(m.nombre)} width={640} height={640} /> : <span class="k-sinfoto">{m.nombre}</span>}
                             </div>
                             <div class="k-info">
                                 <h4>{m.nombre}</h4>
@@ -321,30 +326,30 @@ const schema = {
                 <h3 class="k-flechas" id="como-pedir">Cómo pedir</h3>
                 <ol class="pasos">
                     <li>
-                        <img src="/img/pasos/1-whatsapp.svg" alt="Pedido por WhatsApp" loading="lazy" />
+                        <img src="/img/pasos/1-whatsapp.svg" width="320" height="220" alt="Pedido por WhatsApp" loading="lazy" />
                         <span class="paso-n">1</span>
                         <b>Escríbenos por WhatsApp</b>
                         <span>Tipo y cantidad. Si las quieres cortadas al tamaño de tu modelo, dinos el modelo de cada celular.</span>
                     </li>
                     <li>
-                        <img src="/img/pasos/2-cortada-o-lamina.svg" alt="Cortada al tamaño de tu modelo o lámina sin corte, mismo precio" loading="lazy" />
+                        <img src="/img/pasos/2-cortada-o-lamina.svg" width="320" height="220" alt="Cortada al tamaño de tu modelo o lámina sin corte, mismo precio" loading="lazy" />
                         <span class="paso-n">2</span>
                         <b>¿Cortada o lámina sin corte?</b>
                         <span>Cortada al tamaño del modelo que elijas o lámina sin corte. <strong>Mismo precio.</strong></span>
                     </li>
                     <li>
-                        <img src="/img/pasos/3-cortamos.svg" alt="Cortadora KASR cortando la mica" loading="lazy" />
+                        <img src="/img/pasos/3-cortamos.svg" width="320" height="220" alt="Cortadora KASR cortando la mica" loading="lazy" />
                         <span class="paso-n">3</span>
                         <b>La cortamos al tamaño de tu modelo</b>
                         <span>Con cortadora KASR y miles de modelos de celular y tablet.</span>
                     </li>
                     <li>
-                        <img src="/img/pasos/4-entrega.svg" alt="Entrega gratis en Pachuca y Mineral de la Reforma" loading="lazy" />
+                        <img src="/img/pasos/4-entrega.svg" width="320" height="220" alt="Entrega gratis en Pachuca y Mineral de la Reforma" loading="lazy" />
                         <span class="paso-n">4</span>
                         <b>Te la llevamos gratis</b>
                         <span>
-                            <img class="lugar" src="/img/iconos/pachuca-reloj.svg" alt="" /> Pachuca ·
-                            <img class="lugar" src="/img/iconos/mineral-castillete.svg" alt="" /> Mineral de la Reforma,
+                            <img class="lugar" src="/img/iconos/pachuca-reloj.svg" alt="" width="20" height="20" /> Pachuca ·
+                            <img class="lugar" src="/img/iconos/mineral-castillete.svg" alt="" width="20" height="20" /> Mineral de la Reforma,
                             desde 50 piezas o 30 de privacidad. O recoge en GAMMA. Al resto de México, <a href="#envios">por paquetería</a>.
                         </span>
                     </li>
@@ -383,7 +388,7 @@ const schema = {
 
                 <h3 class="k-flechas" id="cortadoras">Cortadoras de hidrogel KASR</h3>
                 <div class="oferta" id="oferta">
-                    <div class="k-foto k-foto-ancha"><img src={`/img/cortadoras/${oferta.img}.jpg`} alt={`Cortadora de hidrogel KASR ${oferta.modelo} en oferta`} loading="lazy" /></div>
+                    <div class="k-foto k-foto-ancha"><Foto src={`/img/cortadoras/${oferta.img}.jpg`} alt={`Cortadora de hidrogel KASR ${oferta.modelo} en oferta`} width={640} height={270} /></div>
                     <div class="oferta-info">
                         <span class="oferta-etq">Oferta de lanzamiento · ¡solo quedan {oferta.unidades} unidades!</span>
                         <p class="oferta-timer">⏳ Termina en <b class="timer-oferta">—</b></p>                        <h4>{oferta.modelo} <span class="k-corte">Corte {oferta.corte}</span></h4>
@@ -407,7 +412,7 @@ const schema = {
                 <ul class="k-grid cortadoras-lista">
                     {cortadoras.map((c) => (
                         <li class="k-card" style="--etq:#8dc63f">
-                            <div class="k-foto k-foto-ancha"><img src={`/img/cortadoras/${c.img}.jpg`} alt={`Cortadora de hidrogel KASR ${c.modelo}`} loading="lazy" /></div>
+                            <div class="k-foto k-foto-ancha"><Foto src={`/img/cortadoras/${c.img}.jpg`} alt={`Cortadora de hidrogel KASR ${c.modelo}`} width={640} height={270} /></div>
                             <div class="k-info">
                                 <h4>{c.modelo} <span class="k-corte">Corte {c.corte}</span></h4>
                                 <p>Ancho de corte {c.ancho} mm · {c.peso} kg</p>
@@ -428,6 +433,19 @@ const schema = {
                             <p>{a}</p>
                         </details>
                     ))}
+                </div>
+
+                <h3 class="k-flechas" id="quienes-somos">Quiénes somos</h3>
+                <div class="quienes">
+                    <p>
+                        <b>Celinki</b> es un proveedor de micas de hidrogel de la marca KASR en Pachuca y Mineral de la Reforma, Hidalgo.
+                        Vendemos a mayoreo a técnicos, tiendas y vendedores de celulares, y también al menudeo: láminas HD, mate, Blue Ray
+                        y de privacidad para celular y tablet, cortadas con cortadora KASR al tamaño del modelo que elijas o en lámina sin corte,
+                        al mismo precio. Las llevamos gratis en Pachuca y Mineral de la Reforma desde 50 piezas (30 de privacidad), normalmente
+                        el mismo día, y enviamos a todo México por paquetería. También vendemos cortadoras de hidrogel KASR para que armes tu
+                        propio negocio de micas. Los pedidos se hacen por WhatsApp al 771 868 2542 y se pueden recoger en GAMMA Accesorios
+                        para celular, en Plaza Tere, Santa Gertrudis.
+                    </p>
                 </div>
 
                 <h3 class="k-flechas" id="visitanos">Recoge en tienda</h3>
@@ -453,7 +471,7 @@ const schema = {
 
         <footer class="wrap">
             <p class="pie-marca"><img src="/favicon.svg" alt="" width="20" height="20" /> <b>celinki</b> · Micas de hidrogel</p>
-            <p class="pie-lugares"><span><img src="/img/iconos/pachuca-reloj.svg" alt="" /> Pachuca</span> <span><img src="/img/iconos/mineral-castillete.svg" alt="" /> Mineral de la Reforma</span> <span>· entrega gratis</span></p>
+            <p class="pie-lugares"><span><img src="/img/iconos/pachuca-reloj.svg" alt="" width="26" height="26" /> Pachuca</span> <span><img src="/img/iconos/mineral-castillete.svg" alt="" width="26" height="26" /> Mineral de la Reforma</span> <span>· entrega gratis</span></p>
             <p>WhatsApp <a href={hidrogelWa()} target="_blank" rel="noopener">771 868 2542</a> · Tienda: lunes a viernes, 1 a 5 pm</p>
         </footer>
 
@@ -500,6 +518,7 @@ const schema = {
     body { margin: 0; font-family: Montserrat, system-ui, sans-serif; color: var(--k-texto); background: var(--k-fondo); line-height: 1.5; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
     img { max-width: 100%; height: auto; display: block; }
+    picture { display: contents; }
     .btn { display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 10px; font-weight: 800; text-decoration: none; }
     .btn-wa { background: var(--wa); color: #052e16; }
 
@@ -650,6 +669,8 @@ const schema = {
     footer { padding: 32px 16px 96px; color: var(--k-gris); }
     footer a { color: var(--k-texto); }
     .faq { display: grid; gap: 8px; }
+    .quienes { background: #fff; border-radius: 14px; padding: 16px 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); border-left: 6px solid var(--k-verde); }
+    .quienes p { margin: 0; max-width: 72ch; }
     .faq details { background: #fff; border-radius: 12px; padding: 14px 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
     .faq summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
     .faq summary::-webkit-details-marker { display: none; }

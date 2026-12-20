@@ -1,0 +1,26 @@
+---
+// Una foto con su WebP y el JPG de respaldo para navegadores viejos. width y height
+// son el tamaño real del archivo: reservan el espacio y la página no brinca al cargar.
+// <picture> va con display: contents (en el CSS global) para que el <img> siga siendo
+// el hijo que acomodan .k-foto y .k-encabezado.
+interface Props {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    class?: string;
+    prioridad?: boolean; // la foto de arriba: sin lazy y con fetchpriority alto
+}
+const { src, alt, width, height, class: clase, prioridad = false } = Astro.props;
+const webp = src.endsWith('.jpg') ? src.replace(/\.jpg$/, '.webp') : null;
+const carga = prioridad ? { fetchpriority: 'high' as const } : { loading: 'lazy' as const, decoding: 'async' as const };
+---
+
+{webp ? (
+    <picture>
+        <source srcset={webp} type="image/webp" />
+        <img src={src} alt={alt} width={width} height={height} class={clase} {...carga} />
+    </picture>
+) : (
+    <img src={src} alt={alt} width={width} height={height} class={clase} {...carga} />
+)}
