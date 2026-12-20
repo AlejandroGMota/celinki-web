@@ -27,11 +27,11 @@ Fecha: 2026-10-13. Objetivo: aparecer cuando alguien busque (en Google, Google M
 - [ ] Bing Webmaster Tools (importa desde Search Console en minutos); alimenta a ChatGPT y Copilot.
 
 ### 2. Contenido en el sitio
-- [ ] **Sección de preguntas frecuentes** con JSON-LD `FAQPage`: ¿qué es la mica de hidrogel?, ¿diferencia HD, mate y privacidad?, ¿cortan para mi modelo?, ¿cuánto tarda la entrega?, ¿mínimo para entrega gratis?, ¿cómo se paga?, ¿tienen para tablet?
-- [ ] **Párrafo «Quiénes somos»** autocontenido: Celinki, proveedor de micas de hidrogel KASR en Pachuca y Mineral de la Reforma, desde cuándo, qué ofrece.
+- [x] **Sección de preguntas frecuentes** con JSON-LD `FAQPage` (falta «¿cómo se paga?»: hay que decidir qué formas de pago se publican): ¿qué es la mica de hidrogel?, ¿diferencia HD, mate y privacidad?, ¿cortan para mi modelo?, ¿cuánto tarda la entrega?, ¿mínimo para entrega gratis?, ¿cómo se paga?, ¿tienen para tablet?
+- [x] **Párrafo «Quiénes somos»** autocontenido (2026-12-19; falta el «desde cuándo»): Celinki, proveedor de micas de hidrogel KASR en Pachuca y Mineral de la Reforma, desde cuándo, qué ofrece.
 - [ ] **Páginas por tema** (cuando haya tiempo): `/privacidad`, `/tablet`, `/cortadoras`, `/entregas-pachuca`, cada una con su título, descripción y contenido propio. Más páginas útiles = más búsquedas cubiertas.
-- [ ] `alt` descriptivo en todas las imágenes (hoy ya tienen; revisar que digan tipo + «mica de hidrogel»).
-- [ ] Imagen para compartir de 1200×630 (`og:image`) con logo, «Micas de hidrogel» y «Entrega gratis Pachuca · Mineral de la Reforma».
+- [x] `alt` descriptivo en todas las imágenes (2026-12-19: tipo + «mica de hidrogel» + celular o tablet; los íconos junto a texto van con alt vacío a propósito) (hoy ya tienen; revisar que digan tipo + «mica de hidrogel»).
+- [x] Imagen para compartir de 1200×630 (`og:image`) con logo, «Micas de hidrogel» y «Entrega gratis Pachuca · Mineral de la Reforma».
 
 ### 3. Presencia fuera del sitio (lo que leen las IA)
 - [ ] **Facebook**: página «Celinki · Micas de hidrogel» con el mismo nombre, dirección, teléfono y enlace; publicar en grupos de técnicos y vendedores de celulares de Pachuca.
@@ -40,7 +40,7 @@ Fecha: 2026-10-13. Objetivo: aparecer cuando alguien busque (en Google, Google M
 - [ ] Menciones: que algún blog, grupo o tienda local hable de Celinki y enlace al sitio.
 
 ### 4. Técnico
-- [ ] Imágenes WebP y prueba de velocidad (Lighthouse móvil ≥ 90); la velocidad cuenta para Google.
+- [ ] Imágenes WebP (hecho 2026-12-19, con JPG de respaldo) y prueba de velocidad (Lighthouse móvil ≥ 90; pendiente); la velocidad cuenta para Google.
 - [ ] Analítica (Google Analytics 4 o Plausible) para ver búsquedas, origen (QR del volante: `utm_source=volante`) y clics a WhatsApp.
 - [ ] Validar datos estructurados en la herramienta «Prueba de resultados enriquecidos» de Google cada vez que cambien precios.
 - [ ] Actualizar `lastmod` del sitemap y `llms.txt` cuando cambien precios o productos.
