@@ -493,8 +493,10 @@ const schema = {
         --wa: #25d366;
         --k-fondo: #f5f6f8;
         --k-texto: #1f2328;
-        --k-gris: #6b7280;
+        --k-gris: #5f6672;
         --k-verde: #8dc63f;
+        /* Verde oscuro solo para texto: 5:1 sobre blanco (el verde de marca da 2:1) */
+        --k-verde-texto: #4f7a1a;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Montserrat, system-ui, sans-serif; color: var(--k-texto); background: var(--k-fondo); line-height: 1.5; }
@@ -507,9 +509,9 @@ const schema = {
     .kasr { padding: 48px 0 56px; background: var(--k-fondo); }
     .k-encabezado { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; background: #fff; border-radius: 16px; padding: 44px 40px; border-left: 14px solid var(--k-verde); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
     .k-encabezado img { border-radius: 12px; }
-    .k-marca { margin: 0; font-weight: 800; letter-spacing: 0.3em; color: var(--k-verde); }
+    .k-marca { margin: 0; font-weight: 800; letter-spacing: 0.3em; color: var(--k-verde-texto); }
     .k-marca span { color: var(--k-texto); }
-    .k-encabezado h1 { margin: 6px 0; font-family: 'Times New Roman', Georgia, serif; font-size: clamp(30px, 4.5vw, 46px); color: var(--k-verde); text-transform: uppercase; line-height: 1.05; }
+    .k-encabezado h1 { margin: 6px 0; font-family: 'Times New Roman', Georgia, serif; font-size: clamp(30px, 4.5vw, 46px); color: var(--k-verde-texto); text-transform: uppercase; line-height: 1.05; }
     .k-sub { margin: 0 0 8px; color: var(--k-gris); }
     .k-zonas { margin: 0; }
     .k-flechas { display: flex; align-items: center; gap: 12px; margin: 36px 0 14px; font-size: 20px; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -547,7 +549,7 @@ const schema = {
     .pasos li { position: relative; z-index: 1; background: #fff; border-radius: 16px; padding: 12px 12px 18px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07); display: flex; flex-direction: column; gap: 6px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .pasos li:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12); }
     .pasos li > img { width: 100%; height: auto; border-radius: 12px; }
-    .paso-n { align-self: flex-start; display: grid; place-items: center; width: 34px; height: 34px; margin-top: -26px; margin-left: 10px; border-radius: 50%; background: var(--k-verde); color: #fff; font-weight: 800; border: 3px solid #fff; }
+    .paso-n { align-self: flex-start; display: grid; place-items: center; width: 34px; height: 34px; margin-top: -26px; margin-left: 10px; border-radius: 50%; background: var(--k-verde-texto); color: #fff; font-weight: 800; border: 3px solid #fff; }
     .pasos li b { font-size: 17px; margin-top: 2px; }
     .pasos li > span:last-child { color: var(--k-gris); font-size: 14px; }
     .pasos strong { color: var(--k-texto); }
@@ -579,7 +581,7 @@ const schema = {
     .pasos a { color: #3f6b12; font-weight: 700; }
 
     /* Banner de oferta */
-    .banner-oferta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; padding: 12px 16px; background: linear-gradient(90deg, #c1121f, #e63946, #c1121f); color: #fff; text-decoration: none; text-align: center; font-size: 16px; }
+    .banner-oferta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; padding: 12px 16px; background: linear-gradient(90deg, #c1121f, #d62839, #c1121f); color: #fff; text-decoration: none; text-align: center; font-size: 16px; }
     .banner-oferta s { opacity: 0.75; }
     .bo-etq { background: #fff; color: #c1121f; font-weight: 900; padding: 3px 10px; border-radius: 999px; animation: pulso 1.6s ease-in-out infinite; }
     .bo-precio { font-size: 22px; color: #ffe66d; }
@@ -602,7 +604,7 @@ const schema = {
 
     /* Oferta cortadora */
     .oferta { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: center; margin: 0 0 18px; padding: 18px; border-radius: 16px; background: #fff; border: 3px solid #e63946; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09); }
-    .oferta-etq { display: inline-block; background: #e63946; color: #fff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+    .oferta-etq { display: inline-block; background: #d62839; color: #fff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
     .oferta h4 { margin: 8px 0 4px; font-size: 22px; }
     .oferta p { margin: 4px 0; }
     .oferta-precio s { color: var(--k-gris); font-size: 18px; }
